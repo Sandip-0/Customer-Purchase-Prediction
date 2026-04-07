@@ -1,0 +1,37 @@
+import pandas as pd
+
+df=pd.read_csv("data/data.csv")
+
+df['Gender']=df['Gender'].map({'Male':0,'Female':1})
+X = df[['Age','Income','Gender']]
+
+y = df['Purchased']
+
+from sklearn.model_selection import train_test_split
+X_train,X_test,y_train,y_test=train_test_split(
+    X,y,test_size=0.2,random_state=42
+)
+
+from sklearn.tree import DecisionTreeClassifier
+dt_model=DecisionTreeClassifier(random_state=42)
+dt_model.fit(X_train,y_train)
+dt_pred=dt_model.predict(X_test)
+
+from sklearn.ensemble import RandomForestClassifier
+rf_model=RandomForestClassifier(n_estimators=100,random_state=42)
+rf_model.fit(X_train, y_train)
+rf_pred = rf_model.predict(X_test)
+
+from sklearn.metrics import accuracy_score
+print("Decision Tree Accuracy:", accuracy_score(y_test, dt_pred))
+print("Random Forest Accuracy:", accuracy_score(y_test, rf_pred))
+
+from sklearn.metrics import confusion_matrix
+print("Confusion Matrix (RF):")
+print(confusion_matrix(y_test, rf_pred))
+features = X.columns
+importance = rf_model.feature_importances_
+for f, i in zip(features, importance):
+    print(f, ":", i)
+
+
