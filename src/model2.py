@@ -42,3 +42,17 @@ for f, i in zip(features, importance):
     print(f, ":", i)
 
 
+
+from sklearn.metrics import confusion_matrix
+import matplotlib.pylab as plt
+import seaborn as sns
+conf_matrix=confusion_matrix(y_test,rf_pred)
+
+
+# 7. Visualize Confusion Matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(confusion_matrix(y_test, rf_pred), annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Predicted')
+plt.ylabel('Actual')
+plt.title('Confusion Matrix')
+plt.show()

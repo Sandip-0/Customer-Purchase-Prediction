@@ -66,3 +66,21 @@ best_model = grid.best_estimator_
 pred = best_model.predict(X_test)
 from sklearn.metrics import accuracy_score
 print("Tuned Accuracy:", accuracy_score(y_test, pred))
+
+
+
+
+from sklearn.metrics import confusion_matrix
+import matplotlib.pylab as plt
+import seaborn as sns
+conf_matrix=confusion_matrix(y_test,rf_pred)
+
+
+# 7. Visualize Confusion Matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(confusion_matrix(y_test, rf_pred), annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Predicted')
+plt.ylabel('Actual')
+plt.title('Confusion Matrix')
+plt.show()
+
